@@ -4,6 +4,8 @@ A lightweight Python + GTK 4 desktop script to remove password protection from P
 
 Created by **Diogo Goivinho Godoi** with **Gemini AI**.
 
+![PDF Password Remover main window](docs/screenshot.png)
+
 ## Features
 
 - Native GTK 4 interface with file chooser, drag-and-drop support, and password visibility toggle
