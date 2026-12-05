@@ -50,3 +50,15 @@ Or pass a PDF file directly to pre-select it:
 ```bash
 .venv/bin/python3 -m unittest discover -s tests -v
 ```
+
+## Troubleshooting
+
+### `ModuleNotFoundError: No module named 'pypdf'` after a system Python upgrade
+
+Because `.venv/bin/python3` symlinks to the system `python3`, upgrading your OS's Python minor version (for example, from Python 3.14 to 3.15) causes `.venv` to look for packages under the new version's `site-packages` directory instead of the old one. Recreate the virtual environment and reinstall dependencies to fix it:
+
+```bash
+rm -rf .venv
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements.txt
+```
